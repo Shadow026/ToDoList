@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List con Persistencia</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="main-wrapper">
+        <h1>Mi To-Do List</h1>
+        <div class="content-grid">
+            <div class="sidebar">
+                <div class="input-card">
+                    <h2>✨ Nueva Tarea</h2>
+                    <div class="input-group">
+                        <label>Actividad</label>
+                        <input type="text" id="todo-input" placeholder="Ej. Estudiar matemáticas">
+                    </div>
+                    <div class="time-inputs">
+                        <div class="time-field">
+                            <label for="start-time">Inicio</label>
+                            <input type="time" id="start-time">
+                        </div>
+                        <div class="time-field">
+                            <label for="end-time">Fin</label>
+                            <input type="time" id="end-time">
+                        </div>
+                    </div>
+                    <button id="add-btn">Agregar Tarea</button>
+                </div>
+            </div>
+            
+            <div class="list-section">
+                <h2>📝 Mis Tareas</h2>
+                <ul id="todo-list">
+                    <!-- Las tareas se agregarán aquí dinámicamente -->
+                </ul>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

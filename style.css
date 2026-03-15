@@ -1,0 +1,234 @@
+:root {
+    --bg-body: #121212;
+    --bg-container: #1e1e1e;
+    --bg-input: #2d2d2d;
+    --text-main: #e0e0e0;
+    --text-muted: #a0a0a0;
+    --primary: #bb86fc;
+    --primary-hover: #9f5fec;
+    --secondary: #03dac6;
+    --danger: #cf6679;
+    --success: #00c853;
+    --border: #333333;
+    --shadow: rgba(0, 0, 0, 0.4);
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    background-image: radial-gradient(circle at top right, #2a2a2a 0%, transparent 40%),
+                      radial-gradient(circle at bottom left, #1a1a2e 0%, transparent 40%);
+}
+
+.main-wrapper {
+    width: 100%;
+    max-width: 1000px;
+    padding: 2rem;
+}
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 350px 1fr;
+    gap: 30px;
+    align-items: start;
+}
+
+.input-card {
+    background: var(--bg-container);
+    padding: 25px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 32px var(--shadow);
+    position: sticky;
+    top: 20px;
+}
+
+.input-card h2, .list-section h2 {
+    color: var(--primary);
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 10px;
+}
+
+.input-group {
+    margin-bottom: 15px;
+}
+
+.input-group label {
+    display: block;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.list-section {
+    background: var(--bg-container);
+    padding: 25px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    min-height: 400px;
+}
+
+@media (max-width: 768px) {
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .input-card {
+        position: static;
+    }
+}
+
+/* Estilos anteriores adaptados */
+input[type="text"],
+input[type="time"] {
+    width: 100%;
+    padding: 12px;
+    background-color: #383838;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text-main);
+    font-size: 14px;
+    box-sizing: border-box;
+    transition: border-color 0.3s;
+}
+
+input[type="text"]:focus,
+input[type="time"]:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+.time-inputs {
+    display: flex;
+    gap: 15px;
+}
+
+.time-field {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.time-field label {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+}
+
+#add-btn {
+    padding: 12px;
+    background-color: var(--secondary);
+    color: #000;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: filter 0.3s;
+}
+
+#add-btn:hover {
+    filter: brightness(1.1);
+}
+
+ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+li {
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+li:hover {
+    transform: translateX(5px);
+    background-color: #333;
+    border-color: var(--primary);
+}
+
+li:last-child {
+    margin-bottom: 0;
+}
+
+.task-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex-grow: 1;
+    cursor: pointer;
+}
+
+.task-text {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.task-time {
+    font-size: 12px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+li.completed {
+    opacity: 0.6;
+    border-color: transparent;
+}
+
+li.completed .task-text {
+    text-decoration: line-through;
+    color: var(--text-muted);
+}
+
+.delete-btn {
+    background-color: transparent;
+    color: var(--danger);
+    border: 1px solid var(--danger);
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-left: 12px;
+    transition: all 0.3s;
+    font-size: 12px;
+}
+
+.delete-btn:hover {
+    background-color: var(--danger);
+    color: white;
+}
+
+/* Scrollbar personalizado */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-body); 
+}
+ 
+::-webkit-scrollbar-thumb {
+    background: #444; 
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #555; 
+}
